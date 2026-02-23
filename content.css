@@ -1,0 +1,471 @@
+/* WebNote Content Script Styles */
+
+.webnote-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.webnote-modal {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  animation: webnoteSlideIn 0.3s ease;
+}
+
+@keyframes webnoteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.webnote-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.webnote-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.webnote-close-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.webnote-close-btn:hover {
+  color: #fff;
+}
+
+.webnote-modal-body {
+  padding: 20px 24px;
+}
+
+.webnote-selected-text {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #4a9eff;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #ccc;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.webnote-form-group {
+  margin-bottom: 16px;
+}
+
+.webnote-form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.webnote-select-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.webnote-select,
+.webnote-input,
+.webnote-textarea {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.webnote-select:focus,
+.webnote-input:focus,
+.webnote-textarea:focus {
+  outline: none;
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
+}
+
+.webnote-select option {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+.webnote-textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.webnote-add-btn {
+  background: linear-gradient(135deg, #4a9eff, #7c3aed);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  width: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.webnote-add-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+}
+
+.webnote-hidden {
+  display: none !important;
+}
+
+.webnote-color-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.webnote-color-picker-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ccc;
+  font-size: 0.85rem;
+}
+
+.webnote-color-picker-group input[type="color"] {
+  width: 40px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.webnote-color-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.webnote-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.webnote-swatch:hover {
+  transform: scale(1.15);
+  border-color: #fff;
+}
+
+.webnote-toggles {
+  display: flex;
+  gap: 8px;
+}
+
+.webnote-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #aaa;
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.webnote-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.webnote-toggle-btn.active {
+  background: linear-gradient(135deg, #4a9eff, #7c3aed);
+  border-color: transparent;
+  color: #fff;
+}
+
+.webnote-hint {
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.webnote-preview-section {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.webnote-preview-section label {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.webnote-highlight-preview {
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.webnote-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.webnote-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.webnote-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ccc;
+}
+
+.webnote-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.webnote-btn-primary {
+  background: linear-gradient(135deg, #4a9eff, #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+}
+
+.webnote-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 158, 255, 0.4);
+}
+
+/* Highlight Info Popup */
+.webnote-info-popup {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  min-width: 250px;
+  max-width: 350px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.webnote-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.webnote-popup-close {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.webnote-info-body {
+  padding: 12px 16px;
+  color: #ccc;
+  font-size: 0.85rem;
+}
+
+.webnote-info-body p {
+  margin: 0 0 8px 0;
+}
+
+.webnote-tag {
+  display: inline-block;
+  background: rgba(74, 158, 255, 0.2);
+  color: #4a9eff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  margin: 2px 4px 2px 0;
+}
+
+.webnote-info-footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.webnote-btn-delete {
+  background: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.webnote-btn-delete:hover {
+  background: rgba(255, 107, 107, 0.3);
+}
+
+.webnote-btn-edit {
+  background: rgba(74, 158, 255, 0.2);
+  color: #4a9eff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-right: 8px;
+}
+
+.webnote-btn-edit:hover {
+  background: rgba(74, 158, 255, 0.3);
+}
+
+/* Notification */
+.webnote-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(135deg, #4a9eff, #7c3aed);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  animation: webnoteSlideIn 0.3s ease;
+}
+
+.webnote-notification-fade {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Highlight styles */
+.webnote-highlight {
+  transition: box-shadow 0.2s;
+}
+
+.webnote-highlight:hover {
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.5);
+}
+
+/* Light mode overrides */
+@media (prefers-color-scheme: light) {
+  .webnote-modal {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  }
+
+  .webnote-modal-header h2 {
+    color: #1a1a2e;
+  }
+
+  .webnote-modal-header {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .webnote-selected-text {
+    background: rgba(0, 0, 0, 0.03);
+    color: #333;
+  }
+
+  .webnote-form-group label {
+    color: #666;
+  }
+
+  .webnote-select,
+  .webnote-input,
+  .webnote-textarea {
+    background: #fff;
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #333;
+  }
+
+  .webnote-select option {
+    background: #fff;
+    color: #333;
+  }
+
+  .webnote-toggle-btn {
+    background: #f0f0f0;
+    border-color: #ddd;
+    color: #666;
+  }
+
+  .webnote-color-picker-group {
+    color: #666;
+  }
+
+  .webnote-modal-footer {
+    border-top-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .webnote-btn-secondary {
+    background: #f0f0f0;
+    color: #666;
+  }
+
+  .webnote-info-popup {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  }
+
+  .webnote-info-header {
+    background: #f0f0f0;
+    color: #333;
+  }
+
+  .webnote-info-body {
+    color: #666;
+  }
+}

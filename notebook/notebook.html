@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebNote Notebook</title>
+    <meta name="description" content="View and manage all your WebNote highlights and annotations">
+    <link rel="stylesheet" href="notebook.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar - Subjects -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📝</span>
+                    <h1>WebNote</h1>
+                </div>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text" id="globalSearch" placeholder="Search all notes..." class="search-input">
+            </div>
+
+            <div class="subjects-list" id="subjectsList">
+                <!-- Subjects will be rendered here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-btn" id="addSubjectBtn">
+                    <span>+</span> New Subject
+                </button>
+            </div>
+        </aside>
+
+        <!-- Middle Panel - Topics -->
+        <section class="topics-panel" id="topicsPanel">
+            <div class="panel-header">
+                <h2 id="topicsPanelTitle">Select a Subject</h2>
+                <button class="add-btn" id="addTopicBtn" style="display:none;">+ Topic</button>
+            </div>
+            <div class="topics-list" id="topicsList">
+                <div class="empty-panel">
+                    <p>Select a subject to view topics</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content - Notes -->
+        <main class="main-content" id="mainContent">
+            <div class="main-header">
+                <h2 id="mainTitle">Notes</h2>
+                <div class="header-actions">
+                    <button class="action-btn" id="exportBtn" title="Export Data">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Export
+                    </button>
+                    <button class="action-btn" id="importBtn" title="Import Data">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        Import
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display:none;">
+                </div>
+            </div>
+
+            <div class="notes-container" id="notesContainer">
+                <div class="empty-panel" id="notesEmpty">
+                    <div class="empty-icon">📚</div>
+                    <h3>Welcome to WebNote</h3>
+                    <p>Select a subject and topic to view your highlights</p>
+                </div>
+                <div class="notes-list" id="notesList" style="display:none;"></div>
+            </div>
+
+            <!-- Video References Section -->
+            <div class="video-section" id="videoSection" style="display:none;">
+                <h3>🎬 Video References & Lectures</h3>
+                <div class="video-grid" id="videoGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Subject Modal -->
+    <div class="modal-overlay" id="subjectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>New Subject</h3>
+                <button class="modal-close" data-close="subjectModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Subject Name</label>
+                    <input type="text" id="newSubjectName" class="form-input" placeholder="Enter subject name...">
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-options" id="subjectColorOptions">
+                        <div class="color-option selected" data-color="#4a9eff" style="background:#4a9eff"></div>
+                        <div class="color-option" data-color="#7c3aed" style="background:#7c3aed"></div>
+                        <div class="color-option" data-color="#10b981" style="background:#10b981"></div>
+                        <div class="color-option" data-color="#f59e0b" style="background:#f59e0b"></div>
+                        <div class="color-option" data-color="#ef4444" style="background:#ef4444"></div>
+                        <div class="color-option" data-color="#ec4899" style="background:#ec4899"></div>
+                        <div class="color-option" data-color="#06b6d4" style="background:#06b6d4"></div>
+                        <div class="color-option" data-color="#8b5cf6" style="background:#8b5cf6"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close="subjectModal">Cancel</button>
+                <button class="btn btn-primary" id="saveSubjectBtn">Create Subject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Topic Modal -->
+    <div class="modal-overlay" id="topicModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>New Topic</h3>
+                <button class="modal-close" data-close="topicModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Topic Name</label>
+                    <input type="text" id="newTopicName" class="form-input" placeholder="Enter topic name...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close="topicModal">Cancel</button>
+                <button class="btn btn-primary" id="saveTopicBtn">Create Topic</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Options Modal -->
+    <div class="modal-overlay" id="importModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Import Data</h3>
+                <button class="modal-close" data-close="importModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-text">How would you like to import the data?</p>
+                <div class="import-options">
+                    <button class="import-option" id="importReplace">
+                        <strong>Replace</strong>
+                        <span>Clear all existing data and import</span>
+                    </button>
+                    <button class="import-option" id="importMerge">
+                        <strong>Merge</strong>
+                        <span>Add to existing data (skip duplicates)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/db.js"></script>
+    <script src="notebook.js"></script>
+</body>
+
+</html>

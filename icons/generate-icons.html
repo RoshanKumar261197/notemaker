@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Icon Generator</title>
+</head>
+
+<body>
+    <h1>WebNote Icon Generator</h1>
+    <p>Right-click each icon and "Save image as..." to create PNG files:</p>
+
+    <h3>icon16.png</h3>
+    <canvas id="icon16" width="16" height="16"></canvas>
+
+    <h3>icon32.png</h3>
+    <canvas id="icon32" width="32" height="32"></canvas>
+
+    <h3>icon48.png</h3>
+    <canvas id="icon48" width="48" height="48"></canvas>
+
+    <h3>icon128.png</h3>
+    <canvas id="icon128" width="128" height="128"></canvas>
+
+    <script>
+        function drawIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#4a9eff');
+            gradient.addColorStop(1, '#7c3aed');
+
+            // Draw rounded rectangle
+            const radius = size * 0.15;
+            const margin = size * 0.05;
+            ctx.beginPath();
+            ctx.roundRect(margin, margin, size - margin * 2, size - margin * 2, radius);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Draw lines
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineCap = 'round';
+            ctx.lineWidth = size * 0.08;
+
+            const left = size * 0.25;
+            const right = size * 0.75;
+
+            ctx.beginPath();
+            ctx.moveTo(left, size * 0.31);
+            ctx.lineTo(right, size * 0.31);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(left, size * 0.5);
+            ctx.lineTo(left + (right - left) * 0.7, size * 0.5);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(left, size * 0.69);
+            ctx.lineTo(left + (right - left) * 0.85, size * 0.69);
+            ctx.stroke();
+        }
+
+        drawIcon('icon16', 16);
+        drawIcon('icon32', 32);
+        drawIcon('icon48', 48);
+        drawIcon('icon128', 128);
+    </script>
+</body>
+
+</html>

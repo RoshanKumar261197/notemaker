@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebNote</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">📝</span>
+        <h1>WebNote</h1>
+      </div>
+      <button class="settings-btn" id="openNotebook" title="Open Notebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="search-container">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search notes...">
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="subjectCount">0</span>
+        <span class="stat-label">Subjects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="topicCount">0</span>
+        <span class="stat-label">Topics</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="noteCount">0</span>
+        <span class="stat-label">Notes</span>
+      </div>
+    </div>
+
+    <div class="content-area" id="contentArea">
+      <div class="loading" id="loading">Loading...</div>
+      <div class="tree-view" id="treeView"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">📚</div>
+        <p>No notes yet!</p>
+        <span>Select text on any page and right-click → "Add to WebNote"</span>
+      </div>
+    </div>
+
+    <footer class="popup-footer">
+      <button class="footer-btn" id="refreshBtn">🔄 Refresh</button>
+      <button class="footer-btn primary" id="openFullBtn">Open Notebook</button>
+    </footer>
+  </div>
+
+  <script src="/db.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
