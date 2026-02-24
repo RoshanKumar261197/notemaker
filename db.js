@@ -1,10 +1,10 @@
 /**
- * WebNote Database Configuration
+ * notemaker Database Configuration
  * Uses chrome.storage.local (Simpler, Native, Robust)
  * Replaces IndexedDB/Dexie
  */
 
-console.log('[WebNote DB] Loading storage module (chrome.storage.local)...');
+console.log('[notemaker DB] Loading storage module (chrome.storage.local)...');
 
 // Helper to generate IDs (Number format for compatibility)
 function generateId() {
@@ -210,7 +210,7 @@ var HighlightModel = {
 };
 
 // Main Database Object
-var WebNoteDB = {
+var notemakerDB = {
     db: chrome.storage.local, // Direct access if needed
     subjects: SubjectModel,
     topics: TopicModel,
@@ -241,5 +241,5 @@ var WebNoteDB = {
 
 // Make available globally (globalThis works in both service workers and browser contexts)
 var global = typeof globalThis !== 'undefined' ? globalThis : (typeof self !== 'undefined' ? self : window);
-global.WebNoteDB = WebNoteDB;
-console.log('[WebNote DB] WebNoteDB exported globally (Storage Engine)');
+global.notemakerDB = notemakerDB;
+console.log('[notemaker DB] notemakerDB exported globally (Storage Engine)');

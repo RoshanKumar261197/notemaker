@@ -1,5 +1,5 @@
 /**
- * WebNote Background Service Worker
+ * notemaker Background Service Worker
  * Handles context menu, messaging, and DATABASE OPERATIONS
  * (Content scripts communicate via messages since they can't access extension's IndexedDB)
  */
@@ -7,24 +7,24 @@
 // Import database wrapper
 importScripts('db.js');
 
-console.log('[WebNote BG] Background script loaded');
+console.log('[notemaker BG] Background script loaded');
 
 // Create context menu
 function createContextMenu() {
     chrome.contextMenus.removeAll(() => {
         chrome.contextMenus.create({
-            id: 'webnote-add',
-            title: 'Add to WebNote',
+            id: 'notemaker-add',
+            title: 'Add to notemaker',
             contexts: ['selection']
         });
-        console.log('[WebNote BG] Context menu created');
+        console.log('[notemaker BG] Context menu created');
     });
 }
 
 // Create context menu on extension install
 chrome.runtime.onInstalled.addListener(() => {
     createContextMenu();
-    console.log('[WebNote BG] Extension installed successfully');
+    console.log('[notemaker BG] Extension installed successfully');
 });
 
 // Also create on service worker startup (in case of reload)
@@ -32,19 +32,19 @@ createContextMenu();
 
 // Handle context menu click
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-    if (info.menuItemId === 'webnote-add' && info.selectionText) {
+    if (info.menuItemId === 'notemaker-add' && info.selectionText) {
         chrome.tabs.sendMessage(tab.id, {
             action: 'showModal',
             selectedText: info.selectionText
         }).catch(err => {
-            console.error('[WebNote BG] Failed to send message to content script:', err);
+            console.error('[notemaker BG] Failed to send message to content script:', err);
         });
     }
 });
 
 // Handle messages from content scripts and popup
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    console.log('[WebNote BG] Received message:', message.action);
+    console.log('[notemaker BG] Received message:', message.action);
 
     switch (message.action) {
         case 'getTabInfo':
@@ -75,109 +75,109 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         // ========== DATABASE OPERATIONS ==========
 
         case 'db.subjects.getAll':
-            WebNoteDB.subjects.getAll()
+            notemakerDB.subjects.getAll()
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.subjects.getById':
-            WebNoteDB.subjects.getById(message.id)
+            notemakerDB.subjects.getById(message.id)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.subjects.create':
-            WebNoteDB.subjects.create(message.name, message.color)
+            notemakerDB.subjects.create(message.name, message.color)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.topics.getAll':
-            WebNoteDB.topics.getAll()
+            notemakerDB.topics.getAll()
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.topics.getById':
-            WebNoteDB.topics.getById(message.id)
+            notemakerDB.topics.getById(message.id)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.topics.getBySubject':
-            WebNoteDB.topics.getBySubject(message.subjectId)
+            notemakerDB.topics.getBySubject(message.subjectId)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.topics.create':
-            WebNoteDB.topics.create(message.subjectId, message.name)
+            notemakerDB.topics.create(message.subjectId, message.name)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.getAll':
-            WebNoteDB.highlights.getAll()
+            notemakerDB.highlights.getAll()
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.getById':
-            WebNoteDB.highlights.getById(message.id)
+            notemakerDB.highlights.getById(message.id)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.getByUrl':
-            console.log('[WebNote BG] Getting highlights for URL:', message.url);
-            WebNoteDB.highlights.getByUrl(message.url)
+            console.log('[notemaker BG] Getting highlights for URL:', message.url);
+            notemakerDB.highlights.getByUrl(message.url)
                 .then(data => {
-                    console.log('[WebNote BG] Found highlights:', data.length);
+                    console.log('[notemaker BG] Found highlights:', data.length);
                     sendResponse({ success: true, data });
                 })
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.getBySubject':
-            WebNoteDB.highlights.getBySubject(message.subjectId)
+            notemakerDB.highlights.getBySubject(message.subjectId)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.getByTopic':
-            WebNoteDB.highlights.getByTopic(message.topicId)
+            notemakerDB.highlights.getByTopic(message.topicId)
                 .then(data => sendResponse({ success: true, data }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.create':
-            console.log('[WebNote BG] Creating highlight:', message.data);
-            WebNoteDB.highlights.create(message.data)
+            console.log('[notemaker BG] Creating highlight:', message.data);
+            notemakerDB.highlights.create(message.data)
                 .then(data => {
-                    console.log('[WebNote BG] Highlight created:', data);
+                    console.log('[notemaker BG] Highlight created:', data);
                     sendResponse({ success: true, data });
                 })
                 .catch(err => {
-                    console.error('[WebNote BG] Error creating highlight:', err);
+                    console.error('[notemaker BG] Error creating highlight:', err);
                     sendResponse({ success: false, error: err.message });
                 });
             return true;
 
         case 'db.highlights.delete':
-            WebNoteDB.highlights.delete(message.id)
+            notemakerDB.highlights.delete(message.id)
                 .then(() => sendResponse({ success: true }))
                 .catch(err => sendResponse({ success: false, error: err.message }));
             return true;
 
         case 'db.highlights.update':
-            console.log('[WebNote BG] Updating highlight:', message.id, message.data);
-            WebNoteDB.highlights.update(message.id, message.data)
+            console.log('[notemaker BG] Updating highlight:', message.id, message.data);
+            notemakerDB.highlights.update(message.id, message.data)
                 .then(data => {
-                    console.log('[WebNote BG] Highlight updated:', data);
+                    console.log('[notemaker BG] Highlight updated:', data);
                     sendResponse({ success: true, data });
                 })
                 .catch(err => {
-                    console.error('[WebNote BG] Error updating highlight:', err);
+                    console.error('[notemaker BG] Error updating highlight:', err);
                     sendResponse({ success: false, error: err.message });
                 });
             return true;

@@ -1,6 +1,6 @@
-/* WebNote Content Script Styles */
+/* notemaker Content Script Styles */
 
-.webnote-overlay {
+.notemaker-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -15,7 +15,7 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-.webnote-modal {
+.notemaker-modal {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   border-radius: 16px;
   width: 90%;
@@ -23,10 +23,10 @@
   max-height: 85vh;
   overflow-y: auto;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  animation: webnoteSlideIn 0.3s ease;
+  animation: notemakerSlideIn 0.3s ease;
 }
 
-@keyframes webnoteSlideIn {
+@keyframes notemakerSlideIn {
   from {
     opacity: 0;
     transform: translateY(-20px) scale(0.95);
@@ -38,7 +38,7 @@
   }
 }
 
-.webnote-modal-header {
+.notemaker-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -46,14 +46,14 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.webnote-modal-header h2 {
+.notemaker-modal-header h2 {
   margin: 0;
   font-size: 1.25rem;
   color: #fff;
   font-weight: 600;
 }
 
-.webnote-close-btn {
+.notemaker-close-btn {
   background: none;
   border: none;
   color: #888;
@@ -64,15 +64,15 @@
   transition: color 0.2s;
 }
 
-.webnote-close-btn:hover {
+.notemaker-close-btn:hover {
   color: #fff;
 }
 
-.webnote-modal-body {
+.notemaker-modal-body {
   padding: 20px 24px;
 }
 
-.webnote-selected-text {
+.notemaker-selected-text {
   background: rgba(255, 255, 255, 0.05);
   border-left: 3px solid #4a9eff;
   padding: 12px 16px;
@@ -84,11 +84,11 @@
   overflow-y: auto;
 }
 
-.webnote-form-group {
+.notemaker-form-group {
   margin-bottom: 16px;
 }
 
-.webnote-form-group label {
+.notemaker-form-group label {
   display: block;
   font-size: 0.85rem;
   font-weight: 500;
@@ -96,14 +96,14 @@
   margin-bottom: 6px;
 }
 
-.webnote-select-wrapper {
+.notemaker-select-wrapper {
   display: flex;
   gap: 8px;
 }
 
-.webnote-select,
-.webnote-input,
-.webnote-textarea {
+.notemaker-select,
+.notemaker-input,
+.notemaker-textarea {
   flex: 1;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -114,25 +114,25 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.webnote-select:focus,
-.webnote-input:focus,
-.webnote-textarea:focus {
+.notemaker-select:focus,
+.notemaker-input:focus,
+.notemaker-textarea:focus {
   outline: none;
   border-color: #4a9eff;
   box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
 }
 
-.webnote-select option {
+.notemaker-select option {
   background: #1a1a2e;
   color: #fff;
 }
 
-.webnote-textarea {
+.notemaker-textarea {
   min-height: 60px;
   resize: vertical;
 }
 
-.webnote-add-btn {
+.notemaker-add-btn {
   background: linear-gradient(135deg, #4a9eff, #7c3aed);
   border: none;
   border-radius: 8px;
@@ -143,22 +143,22 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.webnote-add-btn:hover {
+.notemaker-add-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
 }
 
-.webnote-hidden {
+.notemaker-hidden {
   display: none !important;
 }
 
-.webnote-color-section {
+.notemaker-color-section {
   display: flex;
   gap: 16px;
   margin-bottom: 12px;
 }
 
-.webnote-color-picker-group {
+.notemaker-color-picker-group {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -166,7 +166,7 @@
   font-size: 0.85rem;
 }
 
-.webnote-color-picker-group input[type="color"] {
+.notemaker-color-picker-group input[type="color"] {
   width: 40px;
   height: 32px;
   border: none;
@@ -175,13 +175,13 @@
   background: transparent;
 }
 
-.webnote-color-swatches {
+.notemaker-color-swatches {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.webnote-swatch {
+.notemaker-swatch {
   width: 28px;
   height: 28px;
   border-radius: 6px;
@@ -190,17 +190,17 @@
   transition: transform 0.2s, border-color 0.2s;
 }
 
-.webnote-swatch:hover {
+.notemaker-swatch:hover {
   transform: scale(1.15);
   border-color: #fff;
 }
 
-.webnote-toggles {
+.notemaker-toggles {
   display: flex;
   gap: 8px;
 }
 
-.webnote-toggle-btn {
+.notemaker-toggle-btn {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
@@ -212,43 +212,43 @@
   transition: all 0.2s;
 }
 
-.webnote-toggle-btn:hover {
+.notemaker-toggle-btn:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
-.webnote-toggle-btn.active {
+.notemaker-toggle-btn.active {
   background: linear-gradient(135deg, #4a9eff, #7c3aed);
   border-color: transparent;
   color: #fff;
 }
 
-.webnote-hint {
+.notemaker-hint {
   font-size: 0.8rem;
   margin-top: 4px;
   display: block;
 }
 
-.webnote-preview-section {
+.notemaker-preview-section {
   background: rgba(0, 0, 0, 0.2);
   padding: 12px;
   border-radius: 8px;
   margin-top: 16px;
 }
 
-.webnote-preview-section label {
+.notemaker-preview-section label {
   font-size: 0.8rem;
   color: #888;
   margin-bottom: 8px;
   display: block;
 }
 
-.webnote-highlight-preview {
+.notemaker-highlight-preview {
   padding: 8px 12px;
   border-radius: 4px;
   display: inline-block;
 }
 
-.webnote-modal-footer {
+.notemaker-modal-footer {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
@@ -256,7 +256,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.webnote-btn {
+.notemaker-btn {
   padding: 10px 20px;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -266,28 +266,28 @@
   border: none;
 }
 
-.webnote-btn-secondary {
+.notemaker-btn-secondary {
   background: rgba(255, 255, 255, 0.1);
   color: #ccc;
 }
 
-.webnote-btn-secondary:hover {
+.notemaker-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
-.webnote-btn-primary {
+.notemaker-btn-primary {
   background: linear-gradient(135deg, #4a9eff, #7c3aed);
   color: #fff;
   box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
 }
 
-.webnote-btn-primary:hover {
+.notemaker-btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(74, 158, 255, 0.4);
 }
 
 /* Highlight Info Popup */
-.webnote-info-popup {
+.notemaker-info-popup {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
@@ -297,7 +297,7 @@
   overflow: hidden;
 }
 
-.webnote-info-header {
+.notemaker-info-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -307,7 +307,7 @@
   font-size: 0.9rem;
 }
 
-.webnote-popup-close {
+.notemaker-popup-close {
   background: none;
   border: none;
   color: #888;
@@ -315,17 +315,17 @@
   cursor: pointer;
 }
 
-.webnote-info-body {
+.notemaker-info-body {
   padding: 12px 16px;
   color: #ccc;
   font-size: 0.85rem;
 }
 
-.webnote-info-body p {
+.notemaker-info-body p {
   margin: 0 0 8px 0;
 }
 
-.webnote-tag {
+.notemaker-tag {
   display: inline-block;
   background: rgba(74, 158, 255, 0.2);
   color: #4a9eff;
@@ -335,12 +335,12 @@
   margin: 2px 4px 2px 0;
 }
 
-.webnote-info-footer {
+.notemaker-info-footer {
   padding: 12px 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.webnote-btn-delete {
+.notemaker-btn-delete {
   background: rgba(255, 107, 107, 0.2);
   color: #ff6b6b;
   border: none;
@@ -351,11 +351,11 @@
   transition: background 0.2s;
 }
 
-.webnote-btn-delete:hover {
+.notemaker-btn-delete:hover {
   background: rgba(255, 107, 107, 0.3);
 }
 
-.webnote-btn-edit {
+.notemaker-btn-edit {
   background: rgba(74, 158, 255, 0.2);
   color: #4a9eff;
   border: none;
@@ -367,12 +367,12 @@
   margin-right: 8px;
 }
 
-.webnote-btn-edit:hover {
+.notemaker-btn-edit:hover {
   background: rgba(74, 158, 255, 0.3);
 }
 
 /* Notification */
-.webnote-notification {
+.notemaker-notification {
   position: fixed;
   bottom: 24px;
   right: 24px;
@@ -384,88 +384,88 @@
   font-size: 0.9rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   z-index: 2147483647;
-  animation: webnoteSlideIn 0.3s ease;
+  animation: notemakerSlideIn 0.3s ease;
 }
 
-.webnote-notification-fade {
+.notemaker-notification-fade {
   opacity: 0;
   transition: opacity 0.3s;
 }
 
 /* Highlight styles */
-.webnote-highlight {
+.notemaker-highlight {
   transition: box-shadow 0.2s;
 }
 
-.webnote-highlight:hover {
+.notemaker-highlight:hover {
   box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.5);
 }
 
 /* Light mode overrides */
 @media (prefers-color-scheme: light) {
-  .webnote-modal {
+  .notemaker-modal {
     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
   }
 
-  .webnote-modal-header h2 {
+  .notemaker-modal-header h2 {
     color: #1a1a2e;
   }
 
-  .webnote-modal-header {
+  .notemaker-modal-header {
     border-bottom-color: rgba(0, 0, 0, 0.1);
   }
 
-  .webnote-selected-text {
+  .notemaker-selected-text {
     background: rgba(0, 0, 0, 0.03);
     color: #333;
   }
 
-  .webnote-form-group label {
+  .notemaker-form-group label {
     color: #666;
   }
 
-  .webnote-select,
-  .webnote-input,
-  .webnote-textarea {
+  .notemaker-select,
+  .notemaker-input,
+  .notemaker-textarea {
     background: #fff;
     border-color: rgba(0, 0, 0, 0.15);
     color: #333;
   }
 
-  .webnote-select option {
+  .notemaker-select option {
     background: #fff;
     color: #333;
   }
 
-  .webnote-toggle-btn {
+  .notemaker-toggle-btn {
     background: #f0f0f0;
     border-color: #ddd;
     color: #666;
   }
 
-  .webnote-color-picker-group {
+  .notemaker-color-picker-group {
     color: #666;
   }
 
-  .webnote-modal-footer {
+  .notemaker-modal-footer {
     border-top-color: rgba(0, 0, 0, 0.1);
   }
 
-  .webnote-btn-secondary {
+  .notemaker-btn-secondary {
     background: #f0f0f0;
     color: #666;
   }
 
-  .webnote-info-popup {
+  .notemaker-info-popup {
     background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
   }
 
-  .webnote-info-header {
+  .notemaker-info-header {
     background: #f0f0f0;
     color: #333;
   }
 
-  .webnote-info-body {
+  .notemaker-info-body {
     color: #666;
   }
 }

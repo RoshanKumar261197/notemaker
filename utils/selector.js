@@ -1,5 +1,5 @@
 /**
- * Selector Utilities for WebNote
+ * Selector Utilities for notemaker
  * Generates CSS selectors and XPath for highlighting persistence
  */
 

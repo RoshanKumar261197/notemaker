@@ -1,11 +1,11 @@
-# WebNote - Browser Extension
+# notemaker - Browser Extension
 
 A beautiful Manifest V3 browser extension for Chrome, Edge, and Brave that lets you highlight and annotate text on any webpage, organize notes into subjects and topics, with persistent storage.
 
 ## ✨ Features
 
 ### Core Functionality
-- **Right-click context menu**: Select text on any page → Right-click → "Add to WebNote"
+- **Right-click context menu**: Select text on any page → Right-click → "Add to notemaker"
 - **Beautiful modal interface**: Modern dark-mode popup with gradient styling
 - **Hierarchical organization**: Subjects (Notebooks) → Topics → Notes
 - **Custom highlights**: Choose background color, text color, bold, italic
@@ -78,10 +78,10 @@ notemaker/
 
 4. Select the `notemaker` folder
 
-5. The WebNote extension icon should appear in your toolbar!
+5. The notemaker extension icon should appear in your toolbar!
 
 ### Step 2: Pin the Extension (Optional)
-Click the puzzle piece icon in your toolbar and pin WebNote for easy access.
+Click the puzzle piece icon in your toolbar and pin notemaker for easy access.
 
 ## 📖 How to Use
 
@@ -89,7 +89,7 @@ Click the puzzle piece icon in your toolbar and pin WebNote for easy access.
 
 1. **Select text** on any webpage
 2. **Right-click** to open context menu
-3. Click **"Add to WebNote"**
+3. Click **"Add to notemaker"**
 4. In the modal:
    - Select or create a **Subject** (e.g., "Web Development")
    - Select or create a **Topic** (e.g., "JavaScript Basics")
@@ -105,13 +105,13 @@ The selected text is now highlighted and will persist when you revisit the page!
 ### Viewing Your Notes
 
 **Popup View:**
-- Click the WebNote icon in your toolbar
+- Click the notemaker icon in your toolbar
 - Browse your subjects and topics in the tree view
 - Click notes to open their source pages
 
 **Notebook View (Full Page):**
 - Click "Open Notebook" in the popup, OR
-- Right-click WebNote icon → Options
+- Right-click notemaker icon → Options
 - Full 3-column interface for managing all notes
 
 ### Export/Import Data
@@ -147,7 +147,7 @@ The selected text is now highlighted and will persist when you revisit the page!
 - Restart the browser
 
 **Database issues:**
-- Open DevTools → Application → IndexedDB → WebNoteDB
+- Open DevTools → Application → IndexedDB → notemakerDB
 - You can inspect/delete data here for debugging
 
 ## 🛠️ Technology Stack

@@ -1,5 +1,5 @@
 /**
- * WebNote Notebook (Options Page) Script
+ * notemaker Notebook (Options Page) Script
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -82,10 +82,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================
 
     async function loadSubjects() {
-        console.log('[WebNote Notebook] Loading subjects...');
+        console.log('[notemaker Notebook] Loading subjects...');
         try {
-            const subjects = await WebNoteDB.subjects.getAll();
-            console.log('[WebNote Notebook] Found subjects:', subjects.length, subjects);
+            const subjects = await notemakerDB.subjects.getAll();
+            console.log('[notemaker Notebook] Found subjects:', subjects.length, subjects);
             subjectsList.innerHTML = '';
 
             if (subjects.length === 0) {
@@ -94,8 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             for (const subject of subjects) {
-                const highlights = await WebNoteDB.highlights.getBySubject(subject.id);
-                console.log('[WebNote Notebook] Subject:', subject.name, 'ID:', subject.id, 'Highlights:', highlights.length);
+                const highlights = await notemakerDB.highlights.getBySubject(subject.id);
+                console.log('[notemaker Notebook] Subject:', subject.name, 'ID:', subject.id, 'Highlights:', highlights.length);
 
                 const card = document.createElement('div');
                 card.className = 'subject-card' + (subject.id === selectedSubjectId ? ' active' : '');
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 subjectsList.appendChild(card);
             }
         } catch (error) {
-            console.error('[WebNote Notebook] Error loading subjects:', error);
+            console.error('[notemaker Notebook] Error loading subjects:', error);
             subjectsList.innerHTML = '<div class="empty-panel"><p>Error loading subjects</p></div>';
         }
     }
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = document.getElementById('newSubjectName').value.trim();
         if (!name) { alert('Please enter a subject name'); return; }
 
-        await WebNoteDB.subjects.create(name, selectedSubjectColor);
+        await notemakerDB.subjects.create(name, selectedSubjectColor);
         hideModal('subjectModal');
         document.getElementById('newSubjectName').value = '';
         loadSubjects();
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function deleteSubject(id) {
         if (!confirm('Delete this subject and all its topics and notes?')) return;
-        await WebNoteDB.subjects.delete(id);
+        await notemakerDB.subjects.delete(id);
         if (selectedSubjectId === id) {
             selectedSubjectId = null;
             selectedTopicId = null;
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================
 
     async function loadTopics(subjectId) {
-        const topics = await WebNoteDB.topics.getBySubject(subjectId);
+        const topics = await notemakerDB.topics.getBySubject(subjectId);
         topicsList.innerHTML = '';
 
         if (topics.length === 0) {
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         for (const topic of topics) {
-            const highlights = await WebNoteDB.highlights.getByTopic(topic.id);
+            const highlights = await notemakerDB.highlights.getByTopic(topic.id);
 
             const card = document.createElement('div');
             card.className = 'topic-card' + (topic.id === selectedTopicId ? ' active' : '');
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = document.getElementById('newTopicName').value.trim();
         if (!name) { alert('Please enter a topic name'); return; }
 
-        await WebNoteDB.topics.create(selectedSubjectId, name);
+        await notemakerDB.topics.create(selectedSubjectId, name);
         hideModal('topicModal');
         document.getElementById('newTopicName').value = '';
         loadTopics(selectedSubjectId);
@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================
 
     async function loadNotes(topicId) {
-        const highlights = await WebNoteDB.highlights.getByTopic(topicId);
+        const highlights = await notemakerDB.highlights.getByTopic(topicId);
 
         notesEmpty.style.display = 'none';
         notesList.style.display = 'flex';
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function deleteNote(id) {
         if (!confirm('Delete this note?')) return;
-        await WebNoteDB.highlights.delete(id);
+        await notemakerDB.highlights.delete(id);
         if (selectedTopicId) loadNotes(selectedTopicId);
     }
 
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================
 
     async function performSearch(query) {
-        const results = await WebNoteDB.highlights.search(query);
+        const results = await notemakerDB.highlights.search(query);
 
         notesEmpty.style.display = 'none';
         notesList.style.display = 'flex';
@@ -365,8 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         for (const h of results) {
-            const subject = await WebNoteDB.subjects.getById(h.subjectId);
-            const topic = await WebNoteDB.topics.getById(h.topicId);
+            const subject = await notemakerDB.subjects.getById(h.subjectId);
+            const topic = await notemakerDB.topics.getById(h.topicId);
 
             const card = document.createElement('div');
             card.className = 'note-card';
@@ -404,13 +404,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function exportData() {
         try {
-            const data = await WebNoteDB.exportData();
+            const data = await notemakerDB.exportData();
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
 
             const a = document.createElement('a');
             a.href = url;
-            a.download = `webnote-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `notemaker-backup-${new Date().toISOString().split('T')[0]}.json`;
             a.click();
 
             URL.revokeObjectURL(url);
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!pendingImportData) return;
 
         try {
-            await WebNoteDB.importData(pendingImportData, merge);
+            await notemakerDB.importData(pendingImportData, merge);
             hideModal('importModal');
             pendingImportData = null;
             loadSubjects();

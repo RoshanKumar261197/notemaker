@@ -1,5 +1,5 @@
 /**
- * WebNote Popup Script
+ * notemaker Popup Script
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -32,11 +32,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         try {
             // Load data from chrome.storage.local
-            const subjects = await WebNoteDB.subjects.getAll();
-            const topics = await WebNoteDB.topics.getAll();
-            const highlights = await WebNoteDB.highlights.getAll();
+            const subjects = await notemakerDB.subjects.getAll();
+            const topics = await notemakerDB.topics.getAll();
+            const highlights = await notemakerDB.highlights.getAll();
 
-            console.log('[WebNote Popup] Loaded data:', {
+            console.log('[notemaker Popup] Loaded data:', {
                 subjects: subjects.length,
                 topics: topics.length,
                 highlights: highlights.length,
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             for (const subject of subjects) {
                 const subjectTopics = topics.filter(t => t.subjectId == subject.id);
                 const subjectNotes = highlights.filter(h => h.subjectId == subject.id);
-                console.log('[WebNote Popup] Subject:', subject.name, 'ID:', subject.id, 'Notes:', subjectNotes.length);
+                console.log('[notemaker Popup] Subject:', subject.name, 'ID:', subject.id, 'Notes:', subjectNotes.length);
 
                 const subjectEl = document.createElement('div');
                 subjectEl.className = 'tree-subject';
